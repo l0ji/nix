@@ -1,0 +1,25 @@
+services:
+  syncthing:
+    image: syncthing/syncthing:latest
+    container_name: syncthing
+    profiles: ["manual"]
+    restart: unless-stopped
+    hostname: apollo
+    environment:
+      PUID: "0"
+      PGID: "0"
+      TZ: America/Toronto
+    ports:
+      - "22000:22000/tcp"
+      - "22000:22000/udp"
+      - "21027:21027/udp"
+    volumes:
+      - /srv/syncthing/config:/var/syncthing/config
+      - /srv/syncthing/Sync:/var/syncthing/Sync
+      - "/srv/syncthing/Hardware Tycoon Godot Game:/var/syncthing/Hardware Tycoon Godot Game"
+    labels:
+      docktail.service.enable: "true"
+      docktail.service.name: "sync"
+      docktail.service.description: "Syncthing"
+      docktail.service.port: "8384"
+      docktail.service.service-port: "443"

@@ -1,0 +1,22 @@
+services:
+  radio:
+    image: hypersleeper/radio:latest
+    container_name: radio
+    restart: unless-stopped
+    env_file:
+      - /srv/secrets/radio.env
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - /srv/radio/radio-data:/app/data
+      - /mnt/plexy/Music:/music:ro
+    networks:
+      - monitoring
+    labels:
+      docktail.service.enable: "true"
+      docktail.service.name: "radio"
+      docktail.service.port: "3000"
+      docktail.service.service-port: "3000"
+
+networks:
+  monitoring:
+    external: true

@@ -1,0 +1,28 @@
+services:
+  calibre-web:
+    image: linuxserver/calibre-web:latest
+    container_name: calibre
+    restart: unless-stopped
+    env_file:
+      - path: /srv/secrets/calibre.env
+        required: false
+    environment:
+      PUID: "${PUID:-0}"
+      PGID: "${PGID:-0}"
+      TZ: America/Toronto
+      DOCKER_MODS: "linuxserver/mods:universal-calibre"
+    volumes:
+      - /srv/calibre/config:/config
+      - /srv/calibre/books:/books
+    networks:
+      - monitoring
+    labels:
+      docktail.service.enable: "true"
+      docktail.service.name: "calibre"
+      docktail.service.description: "Calibre-web"
+      docktail.service.port: "8083"
+      docktail.service.service-port: "443"
+
+networks:
+  monitoring:
+    external: true

@@ -1,0 +1,23 @@
+services:
+  fourget:
+    image: luuul/4get:latest
+    container_name: search
+    restart: always
+    environment:
+      FOURGET_PROTO: http
+      FOURGET_SERVER_NAME: 5get.ca
+      FOURGET_DEFAULT_THEME: gentoo
+    volumes:
+      - /srv/4get/banners:/var/www/html/4get/banner
+    networks:
+      - monitoring
+    labels:
+      docktail.service.enable: "true"
+      docktail.service.name: "search"
+      docktail.service.description: "4get"
+      docktail.service.port: "80"
+      docktail.service.service-port: "443"
+
+networks:
+  monitoring:
+    external: true

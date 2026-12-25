@@ -1,0 +1,35 @@
+services:
+  enchiridion:
+    image: ${ENCHIRIDION_IMAGE:-enchiridion:0.1.0}
+    build:
+      context: /srv/enchiridion
+      dockerfile: docker/Dockerfile
+      target: ${ENCHIRIDION_BUILD_TARGET:-runtime}
+    container_name: enchiridion
+    restart: unless-stopped
+    env_file:
+      - path: /srv/secrets/enchiridion.env
+        required: false
+    command:
+      - serve
+      - --channel
+      - http
+      - --bind
+      - 0.0.0.0
+      - --port
+      - "8787"
+    ports:
+      - "127.0.0.1:${ENCHIRIDION_PORT:-8787}:8787"
+    tmpfs:
+      - /run/secrets:size=16m,mode=0700
+    volumes:
+      - /srv/enchiridion/enchiridion-state:/var/lib/enchiridion
+      - /srv/enchiridion/config.lsp:/opt/enchiridion/config.lsp:ro
+    stop_grace_period: 30s
+    cap_add:
+      - SYS_ADMIN
+    environment:
+      TZ: America/Toronto
+      ENCHIRIDION_REQUIRE_HIDEPID: "1"
+    security_opt:
+      - apparmor=enchiridion-proc

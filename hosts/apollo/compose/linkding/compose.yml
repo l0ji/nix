@@ -1,0 +1,20 @@
+services:
+  linkding:
+    image: sissbruecker/linkding:latest
+    container_name: links
+    restart: always
+    env_file:
+      - /srv/secrets/linkding.env
+    volumes:
+      - /srv/linkding/data:/etc/linkding/data
+    networks:
+      - monitoring
+    labels:
+      docktail.service.enable: "true"
+      docktail.service.name: "links"
+      docktail.service.port: "9090"
+      docktail.service.service-port: "443"
+
+networks:
+  monitoring:
+    external: true

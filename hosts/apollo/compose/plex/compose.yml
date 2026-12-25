@@ -1,0 +1,40 @@
+services:
+  plex:
+    image: lscr.io/linuxserver/plex:latest
+    container_name: plex
+    restart: unless-stopped
+    environment:
+      PUID: "999"
+      PGID: "994"
+      TZ: America/Toronto
+      VERSION: docker
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: compute,video,utility
+      ADVERTISE_IP: "https://plex.coat-matrix.ts.net:443,http://10.0.0.78:32400"
+    devices:
+      - nvidia.com/gpu=all
+    ports:
+      - "32400:32400/tcp"
+    tmpfs:
+      - /transcode:size=4G
+    volumes:
+      - /srv/plex/Library:/config/Library
+      - /mnt/plexy:/mnt/plexy:ro
+    networks:
+      - monitoring
+    labels:
+      docktail.service.enable: "true"
+      docktail.service.name: "plex"
+      docktail.service.description: "Plex Media Server"
+      docktail.service.port: "32400"
+      docktail.service.service-port: "443"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:32400/identity >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+networks:
+  monitoring:
+    external: true

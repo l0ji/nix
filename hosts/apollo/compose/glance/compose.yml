@@ -1,0 +1,18 @@
+services:
+  glance:
+    image: glanceapp/glance:latest
+    container_name: home
+    restart: always
+    volumes:
+      - /srv/glance/config:/app/config
+    networks:
+      - monitoring
+    labels:
+      docktail.service.enable: "true"
+      docktail.service.name: "home"
+      docktail.service.port: "8000"
+      docktail.service.service-port: "443"
+
+networks:
+  monitoring:
+    external: true

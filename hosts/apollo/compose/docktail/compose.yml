@@ -1,0 +1,12 @@
+services:
+  docktail:
+    image: ghcr.io/marvinvr/docktail:latest
+    container_name: docktail
+    restart: unless-stopped
+    env_file:
+      - /srv/secrets/docktail.env
+    environment:
+      DEFAULT_SERVICE_TAGS: tag:containers
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /var/run/tailscale:/var/run/tailscale

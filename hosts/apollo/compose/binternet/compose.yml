@@ -1,0 +1,16 @@
+services:
+  binternet:
+    image: ghcr.io/ahwxorg/binternet:latest
+    container_name: binternet
+    restart: always
+    networks:
+      - monitoring
+    labels:
+      docktail.service.enable: "true"
+      docktail.service.name: "bn"
+      docktail.service.port: "8080"
+      docktail.service.service-port: "443"
+
+networks:
+  monitoring:
+    external: true

@@ -1,0 +1,22 @@
+services:
+  booru:
+    image: shish2k/shimmie2:2
+    container_name: booru
+    restart: always
+    volumes:
+      - /mnt/plexy/booru:/app/data
+    networks:
+      - monitoring
+    environment:
+      PHP_INI_UPLOAD_MAX_FILESIZE: "512M"
+      PHP_INI_MAX_FILE_UPLOADS: "1000"
+      PHP_INI_OPCACHE_DOT_JIT: "tracing"
+    labels:
+      docktail.service.enable: "true"
+      docktail.service.name: "booru"
+      docktail.service.port: "8000"
+      docktail.service.service-port: "443"
+
+networks:
+  monitoring:
+    external: true

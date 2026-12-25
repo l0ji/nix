@@ -1,0 +1,46 @@
+services:
+  monerod:
+    image: ghcr.io/sethforprivacy/simple-monerod:latest
+    container_name: monerod
+    restart: unless-stopped
+    user: "1001:1001"
+    volumes:
+      - /var/lib/monero:/home/monero/.bitmonero
+    ports:
+      - "18080:18080"
+      - "18089:18089"
+    networks:
+      - monitoring
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:18081/get_height >/dev/null 2>&1 || exit 1"]
+      interval: 60s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+    command:
+      - --rpc-restricted-bind-ip=0.0.0.0
+      - --rpc-restricted-bind-port=18089
+      - --rpc-bind-ip=0.0.0.0
+      - --rpc-bind-port=18081
+      - --confirm-external-bind
+      - --check-updates=disabled
+      - --enable-dns-blocklist
+      - --ban-list=/home/monero/ban_list.txt
+      - --log-level=0
+      - --max-log-file-size=1048576
+      - --max-log-files=3
+      - --no-igd
+      - --p2p-bind-port=18080
+      - --out-peers=32
+      - --in-peers=48
+      - --limit-rate-up=1048576
+      - --limit-rate-down=1048576
+      - --public-node
+      - --db-sync-mode=safe
+      - --max-txpool-weight=2684354560
+      - --fast-block-sync=1
+      - --no-zmq
+
+networks:
+  monitoring:
+    external: true

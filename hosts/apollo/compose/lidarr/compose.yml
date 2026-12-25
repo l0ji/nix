@@ -1,0 +1,34 @@
+services:
+  lidarr:
+    image: ghcr.io/hotio/lidarr:nightly
+    container_name: lidarr
+    restart: always
+    environment:
+      PUID: "0"
+      PGID: "0"
+      UMASK: "002"
+      TZ: America/Toronto
+    volumes:
+      - /srv/lidarr/config:/config
+      - /srv/lidarr/data:/data
+      - /mnt/plexy:/mount:rw
+    networks:
+      - media
+      - monitoring
+    labels:
+      docktail.service.enable: "true"
+      docktail.service.name: "lidarr"
+      docktail.service.description: "Lidarr"
+      docktail.service.port: "8686"
+      docktail.service.service-port: "443"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8686/ping >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+
+networks:
+  media:
+    external: true
+  monitoring:
+    external: true

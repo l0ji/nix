@@ -1,0 +1,29 @@
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: pass
+    restart: always
+    env_file:
+      - /srv/secrets/vaultwarden.env
+    environment:
+      DOMAIN: "https://pass.coat-matrix.ts.net"
+      PUSH_ENABLED: "true"
+    volumes:
+      - /srv/vaultwarden/data:/data
+    networks:
+      - monitoring
+    labels:
+      docktail.service.enable: "true"
+      docktail.service.name: "pass"
+      docktail.service.description: "Vaultwarden"
+      docktail.service.port: "80"
+      docktail.service.service-port: "443"
+    healthcheck:
+      test: ["CMD", "/healthcheck.sh"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+
+networks:
+  monitoring:
+    external: true
