@@ -11,7 +11,6 @@
     discord
     gajim
     gimp
-    htop
     jetbrains.goland
     jetbrains.rider
     lmstudio

@@ -65,6 +65,7 @@
 
   programs.zed-editor = {
     enable = true;
+    mutableUserSettings = true;
     userSettings = {
       language_models.opencode = {
         show_go_models = true;

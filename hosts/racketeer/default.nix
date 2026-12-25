@@ -28,6 +28,8 @@
   system.stateVersion = "25.05";
 
 
+  services.openssh.settings.KexAlgorithms = [ "mlkem768x25519-sha256" ];
+
   networking.hostName = "racketeer";
   networking.firewall.enable = true;
 

@@ -14,6 +14,10 @@
     ../modules/jujutsu.nix
     ../modules/tools.nix
     ../modules/direnv.nix
+    ../modules/plasma.nix
+    ../modules/desktop-integration.nix
+    ../modules/shell.nix
+    ../modules/htop.nix
   ];
 
   home.packages = [ inputs.albedo.packages.${pkgs.stdenv.hostPlatform.system}.default ];
